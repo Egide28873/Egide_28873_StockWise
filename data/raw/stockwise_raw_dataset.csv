@@ -1,4 +1,4 @@
-TransactionID,TransactionType,TransactionDate,SaleID,PurchaseID,ProductID,ProductName,CategoryID,CategoryName,SupplierID,SupplierName,SupplierCity,CustomerID,CustomerName,CustomerCity,Quantity,UnitPrice,UnitCost,CurrentStock,MinimumStock
+ TransactionID,TransactionType,TransactionDate,SaleID,PurchaseID,ProductID,ProductName,CategoryID,CategoryName,SupplierID,SupplierName,SupplierCity,CustomerID,CustomerName,CustomerCity,Quantity,UnitPrice,UnitCost,CurrentStock,MinimumStock
 T0001,SALE,2026-05-14,S0001,,31,Bread Loaf - Pack 2,7,Bakery,2,FreshMart Suppliers,Kigali,53,Customer 053,Rubavu,22,877,573,125,13
 T0002,SALE,2026-07-14,S0002,,39,Cola Drink 500ml - Pack 3,1,Beverages,3,East Africa Distributors,Nairobi,48,Customer 048,Huye,12,753,443,159,26
 T0003,SALE,2026-09-02,S0003,,17,Frozen Chips 1kg,10,Frozen Foods,12,FrostLine Distributors,Kigali,23,Customer 023,Rubavu,32,3295,2427,54,19
