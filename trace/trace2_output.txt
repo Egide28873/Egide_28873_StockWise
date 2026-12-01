@@ -1,0 +1,236 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Tue Dec 1 17:57:57 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: xe_ora_2980_StockWise_Trace2.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: gdgqpuat3dsxp Plan Hash: 3395841972
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1"), COUNT(DISTINCT C3), 
+  NVL(SUM(CASE WHEN C3 IS NULL THEN :"SYS_B_2" ELSE :"SYS_B_3" END),
+  :"SYS_B_4") 
+FROM
+ (SELECT /*+ NO_PARALLEL("C") FULL("C") NO_PARALLEL_INDEX("C") */ :"SYS_B_5" 
+  AS C1, :"SYS_B_6" AS C2, "C"."CATEGORYID" AS C3 FROM 
+  "EGIDE_ADMIN"."CATEGORIES" "C") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          0          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.00          0          0          0           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  gqpqd6h5vm8ya0vapfwbg39cc5 (cr=0 pr=0 pw=0 time=29 us starts=1)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0    VIEW  VW_DAG_0 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=3198 card=82)
+         0          0          0     HASH GROUP BY (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=1066 card=82)
+         0          0          0      TABLE ACCESS FULL CATEGORIES (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=1066 card=82)
+
+********************************************************************************
+
+SQL ID: f7uw8qprtypqv Plan Hash: 1428245118
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1"), COUNT(DISTINCT C3), 
+  NVL(SUM(CASE WHEN C3 IS NULL THEN :"SYS_B_2" ELSE :"SYS_B_3" END),
+  :"SYS_B_4") 
+FROM
+ (SELECT /*+ NO_PARALLEL("P") FULL("P") NO_PARALLEL_INDEX("P") */ :"SYS_B_5" 
+  AS C1, :"SYS_B_6" AS C2, "P"."CATEGORYID" AS C3 FROM 
+  "EGIDE_ADMIN"."PRODUCTS" "P") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.00       0.00          0          0          0           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        3      0.00       0.00          0          0          0           3
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.00          0          0          0           3
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 3
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  362nvk3snxyrd5tjkg46yr6rhj (cr=0 pr=0 pw=0 time=50 us starts=1)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0    VIEW  VW_DAG_0 (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=3198 card=82)
+         0          0          0     HASH GROUP BY (cr=0 pr=0 pw=0 time=0 us starts=0 cost=3 size=1066 card=82)
+         0          0          0      TABLE ACCESS FULL PRODUCTS (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=1066 card=82)
+
+********************************************************************************
+
+SQL ID: 42z3dfhd113m0 Plan Hash: 3421487369
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") 
+FROM
+ (SELECT /*+ NO_PARALLEL("P") FULL("P") NO_PARALLEL_INDEX("P") */ :"SYS_B_2" 
+  AS C1, :"SYS_B_3" AS C2 FROM "EGIDE_ADMIN"."PRODUCTS" "P") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          0          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  1ah2jw2vkqamt5auxtvft2u93b (cr=0 pr=0 pw=0 time=28 us starts=1)
+         0          0          0   SORT AGGREGATE (cr=0 pr=0 pw=0 time=0 us starts=0)
+         0          0          0    TABLE ACCESS FULL PRODUCTS (cr=0 pr=0 pw=0 time=0 us starts=0 cost=2 size=0 card=82)
+
+********************************************************************************
+
+SQL ID: a802kz336ct6j Plan Hash: 2364332590
+
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE 
+  RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false')
+   NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ 
+  NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") 
+FROM
+ (SELECT /*+ NO_PARALLEL("C") FULL("C") NO_PARALLEL_INDEX("C") */ :"SYS_B_2" 
+  AS C1, :"SYS_B_3" AS C2 FROM "EGIDE_ADMIN"."CATEGORIES" "C") SAMPLESUB
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0          7          0           2
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        6      0.00       0.00          0          7          0           2
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 2
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  RESULT CACHE  dvys3famujc5x2rfzv33mv7jw4 (cr=4 pr=0 pw=0 time=2496 us starts=1)
+         1          0          1   SORT AGGREGATE (cr=4 pr=0 pw=0 time=1720 us starts=1)
+        10          5         10    TABLE ACCESS FULL CATEGORIES (cr=4 pr=0 pw=0 time=501 us starts=1 cost=2 size=0 card=82)
+
+********************************************************************************
+
+SELECT c.CategoryName, COUNT(p.ProductID) AS Total_Products, SUM(p.CurrentStock) AS Total_Stock
+FROM CATEGORIES c
+JOIN PRODUCTS p ON c.CategoryID = p.CategoryID
+GROUP BY c.CategoryName
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.03          0         31          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          6          0          10
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.03          0         37          0          10
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        10         10         10  SORT GROUP BY NOSORT (cr=6 pr=0 pw=0 time=824 us starts=1 cost=1 size=3640 card=40)
+        40         40         40   NESTED LOOPS  (cr=6 pr=0 pw=0 time=840 us starts=1 cost=1 size=3640 card=40)
+        40         40         40    NESTED LOOPS  (cr=5 pr=0 pw=0 time=713 us starts=1 cost=1 size=3640 card=40)
+        10         10         10     TABLE ACCESS BY INDEX ROWID CATEGORIES (cr=2 pr=0 pw=0 time=666 us starts=1 cost=1 size=650 card=10)
+        10         10         10      INDEX FULL SCAN UQ_CATEGORIES_NAME (cr=1 pr=0 pw=0 time=604 us starts=1 cost=1 size=0 card=10)(object id 75800)
+        40         40         40     INDEX RANGE SCAN IDX_PRODUCTS_CATEGORIES (cr=3 pr=0 pw=0 time=47 us starts=10 cost=0 size=0 card=4)(object id 75808)
+        40         40         40    TABLE ACCESS BY INDEX ROWID PRODUCTS (cr=1 pr=0 pw=0 time=33 us starts=40 cost=0 size=104 card=4)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.03          0         31          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          6          0          10
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.03          0         37          0          10
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        9      0.00       0.01          0          0          0           0
+Execute      9      0.00       0.02          0          0          0           0
+Fetch        9      0.00       0.00          0          7          0           9
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       27      0.01       0.03          0          7          0           9
+
+Misses in library cache during parse: 4
+Misses in library cache during execute: 4
+
+   10  user  SQL statements in session.
+    0  internal SQL statements in session.
+   10  SQL statements in session.
+********************************************************************************
+Trace file: xe_ora_2980_StockWise_Trace2.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       1  session in tracefile.
+      10  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+      10  SQL statements in trace file.
+       5  unique SQL statements in trace file.
+     186  lines in trace file.
+       0  elapsed seconds in trace file.
+
+
