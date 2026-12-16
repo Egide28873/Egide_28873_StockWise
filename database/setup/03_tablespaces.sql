@@ -1,0 +1,34 @@
+
+-- Student: Egide Niyonzima
+-- Student ID: 28873
+-- Group: Monday
+-- Project: StockWise
+-- Task 3: Configure Tablespaces
+
+-- Run inside the StockWise PDB as SYSDBA
+
+ALTER SESSION SET CONTAINER =
+mon_28873_egide_stockwise_db;
+
+CREATE TABLESPACE stockwise_data
+DATAFILE 'C:\APP\HP\PRODUCT\21C\ORADATA\XE\MON_28873_EGIDE_STOCKWISE_DB\stockwise_data01.dbf'
+SIZE 100M
+AUTOEXTEND ON NEXT 10M MAXSIZE 1G;
+
+CREATE TABLESPACE stockwise_idx
+DATAFILE 'C:\APP\HP\PRODUCT\21C\ORADATA\XE\MON_28873_EGIDE_STOCKWISE_DB\stockwise_idx01.dbf'
+SIZE 50M
+AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+CREATE TEMPORARY TABLESPACE stockwise_temp
+TEMPFILE 'C:\APP\HP\PRODUCT\21C\ORADATA\XE\MON_28873_EGIDE_STOCKWISE_DB\stockwise_temp01.dbf'
+SIZE 50M
+AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+ALTER USER egide_admin
+DEFAULT TABLESPACE stockwise_data
+TEMPORARY TABLESPACE stockwise_temp;
+
+ALTER USER egide_admin QUOTA UNLIMITED ON stockwise_data;
+
+ALTER USER egide_admin QUOTA UNLIMITED ON stockwise_idx;
