@@ -1,0 +1,14 @@
+# Never push database passwords or secrets
+.env
+innovation/.env
+**/.env
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Streamlit / editor
+.streamlit/
+.vscode/
